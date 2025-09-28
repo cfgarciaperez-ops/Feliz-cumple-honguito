@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honguitos Góticos Punk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a1a, #2d1b33, #0d0d0d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            color: #e0e0e0;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 0, 100, 0.3);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #ff0064;
+        }
+        
+        h1 {
+            color: #ff0064;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff0064;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            color: #b19cd9;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 5px #b19cd9;
+        }
+        
+        .player-container {
+            background: linear-gradient(to bottom, #2d1b33, #1a1a1a);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(255, 0, 100, 0.2);
+            position: relative;
+            z-index: 2;
+            border: 1px solid #ff0064;
+        }
+        
+        .album-art {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #2d1b33, #1a1a1a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(255, 0, 100, 0.3);
+            border: 3px solid #ff0064;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .mushroom-gothic {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+        
+        .mushroom-cap-gothic {
+            width: 120px;
+            height: 70px;
+            background: #2d1b33;
+            border-radius: 60px 60px 0 0;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            border: 2px solid #ff0064;
+        }
+        
+        .mushroom-spots-gothic {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .spot-gothic {
+            position: absolute;
+            background: #ff0064;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #ff0064;
+        }
+        
+        .spot-gothic:nth-child(1) {
+            width: 20px;
+            height: 20px;
+            top: 15px;
+            left: 25px;
+        }
+        
+        .spot-gothic:nth-child(2) {
+            width: 15px;
+            height: 15px;
+            top: 25px;
+            right: 30px;
+        }
+        
+        .spot-gothic:nth-child(3) {
+            width: 18px;
+            height: 18px;
+            top: 40px;
+            left: 40px;
+        }
+        
+        .mushroom-stem-gothic {
+            width: 40px;
+            height: 50px;
+            background: #4a4a4a;
+            border-radius: 0 0 20px 20px;
+            margin: 0 auto;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            border: 1px solid #666;
+        }
+        
+        .mushroom-face-gothic {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .mushroom-eyes-gothic {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 5px;
+        }
+        
+        .eye-gothic {
+            width: 15px;
+            height: 20px;
+            background: #ff0064;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 8px #ff0064;
+        }
+        
+        .pupil {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #000;
+            border-radius: 50%;
+            top: 6px;
+            left: 3px;
+        }
+        
+        .mushroom-mouth-gothic {
+            width: 25px;
+            height: 10px;
+            background: #000;
+            border-radius: 0 0 12px 12px;
+            margin-top: 5px;
+            border: 1px solid #ff0064;
+        }
+        
+        .mushroom-accessories {
+            position: absolute;
+            top: 10px;
+            width: 100%;
+        }
+        
+        .spike {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 10px solid #ff0064;
+        }
+        
+        .spike-left {
+            top: -5px;
+            left: 20px;
+        }
+        
+        .spike-right {
+            top: -5px;
+            right: 20px;
+        }
+        
+        .studs {
+            position: absolute;
+            bottom: 5px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .stud {
+            width: 8px;
+            height: 8px;
+            background: silver;
+            border-radius: 50%;
+            box-shadow: 0 0 3px silver;
+        }
+        
+        .song-info {
+            margin: 20px 0;
+        }
+        
+        .song-title {
+            font-size: 1.8rem;
+            color: #ff0064;
+            margin-bottom: 5px;
+            text-shadow: 0 0 5px #ff0064;
+            text-transform: uppercase;
+        }
+        
+        .song-artist {
+            font-size: 1.2rem;
+            color: #b19cd9;
+            text-shadow: 0 0 3px #b19cd9;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: rgba(50, 50, 50, 0.7);
+            border-radius: 5px;
+            margin: 25px 0;
+            position: relative;
+            border: 1px solid #333;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #ff0064, #b19cd9);
+            border-radius: 5px;
+            box-shadow: 0 0 5px #ff0064;
+        }
+        
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            color: #b19cd9;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin: 20px 0;
+        }
+        
+        .control-btn {
+            background: #2d1b33;
+            border: 1px solid #ff0064;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: #ff0064;
+            transition: all 0.3s;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 5px #ff0064;
+        }
+        
+        .control-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .control-btn:not(:disabled):hover {
+            color: #b19cd9;
+            background: #ff0064;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px #ff0064;
+        }
+        
+        .play-btn {
+            background: #ff0064;
+            color: #000;
+            width: 60px;
+            height: 60px;
+            font-size: 2rem;
+            box-shadow: 0 0 15px #ff0064;
+            cursor: pointer;
+            border: 1px solid #000;
+        }
+        
+        .play-btn:hover {
+            background: #b19cd9;
+            color: #000;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #b19cd9;
+        }
+        
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            justify-content: center;
+        }
+        
+        .volume-slider {
+            width: 150px;
+            height: 8px;
+            background: rgba(50, 50, 50, 0.7);
+            border-radius: 4px;
+            position: relative;
+            border: 1px solid #333;
+        }
+        
+        .volume-level {
+            height: 100%;
+            width: 70%;
+            background: linear-gradient(to right, #ff0064, #b19cd9);
+            border-radius: 4px;
+            box-shadow: 0 0 5px #ff0064;
+        }
+        
+        .mushroom-decoration {
+            position: absolute;
+            z-index: 1;
+        }
+        
+        .mushroom1 {
+            width: 80px;
+            height: 100px;
+            top: 20px;
+            left: 30px;
+            transform: rotate(-15deg);
+        }
+        
+        .mushroom2 {
+            width: 60px;
+            height: 80px;
+            bottom: 40px;
+            right: 40px;
+            transform: rotate(10deg);
+        }
+        
+        .mushroom3 {
+            width: 40px;
+            height: 60px;
+            top: 50%;
+            left: 10px;
+            transform: rotate(-5deg);
+        }
+        
+        .mushroom4 {
+            width: 50px;
+            height: 70px;
+            bottom: 20px;
+            left: 50px;
+            transform: rotate(15deg);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        .youtube-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #ff0064;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid #ff0064;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .youtube-link:hover {
+            background: #ff0064;
+            color: #000;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px #ff0064;
+        }
+        
+        .message {
+            margin-top: 20px;
+            color: #b19cd9;
+            background: rgba(45, 27, 51, 0.7);
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid #ff0064;
+            text-shadow: 0 0 3px #b19cd9;
+        }
+        
+        .chains {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .chain {
+            position: absolute;
+            width: 2px;
+            height: 30px;
+            background: linear-gradient(to bottom, #666, #999, #666);
+        }
+        
+        .chain-link {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border: 1px solid #999;
+            border-radius: 50%;
+            background: #333;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .album-art {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .mushroom-gothic {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .mushroom-cap-gothic {
+                width: 90px;
+                height: 50px;
+            }
+            
+            .controls {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cadenas decorativas -->
+        <div class="chains">
+            <div class="chain" style="top: 10%; left: 5%;"></div>
+            <div class="chain" style="top: 20%; right: 5%;"></div>
+            <div class="chain" style="bottom: 15%; left: 10%;"></div>
+            <div class="chain" style="bottom: 25%; right: 10%;"></div>
+        </div>
+        
+        <!-- Decoraciones de honguitos góticos punk -->
+        <div class="mushroom-decoration mushroom1 floating">
+            <div class="mushroom-gothic">
+                <div class="mushroom-cap-gothic" style="background:#1a1a1a; border-color:#b19cd9;">
+                    <div class="mushroom-spots-gothic">
+                        <div class="spot-gothic" style="background:#b19cd9; box-shadow:0 0 5px #b19cd9;"></div>
+                        <div class="spot-gothic" style="background:#b19cd9; box-shadow:0 0 5px #b19cd9;"></div>
+                    </div>
+                    <div class="mushroom-accessories">
+                        <div class="spike spike-left"></div>
+                        <div class="spike spike-right"></div>
+                    </div>
+                    <div class="mushroom-face-gothic">
+                        <div class="mushroom-eyes-gothic">
+                            <div class="eye-gothic" style="background:#b19cd9; box-shadow:0 0 8px #b19cd9;"><div class="pupil"></div></div>
+                            <div class="eye-gothic" style="background:#b19cd9; box-shadow:0 0 8px #b19cd9;"><div class="pupil"></div></div>
+                        </div>
+                        <div class="mushroom-mouth-gothic" style="border-color:#b19cd9;"></div>
+                    </div>
+                </div>
+                <div class="mushroom-stem-gothic" style="background:#333; border-color:#666;"></div>
+                <div class="studs">
+                    <div class="stud"></div>
+                    <div class="stud"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mushroom-decoration mushroom2 floating" style="animation-delay: 1s;">
+            <div class="mushroom-gothic">
+                <div class="mushroom-cap-gothic" style="background:#2d1b33;">
+                    <div class="mushroom-spots-gothic">
+                        <div class="spot-gothic"></div>
+                        <div class="spot-gothic"></div>
+                    </div>
+                    <div class="mushroom-accessories">
+                        <div class="spike spike-left"></div>
+                        <div class="spike spike-right"></div>
+                    </div>
+                    <div class="mushroom-face-gothic">
+                        <div class="mushroom-eyes-gothic">
+                            <div class="eye-gothic"><div class="pupil"></div></div>
+                            <div class="eye-gothic"><div class="pupil"></div></div>
+                        </div>
+                        <div class="mushroom-mouth-gothic"></div>
+                    </div>
+                </div>
+                <div class="mushroom-stem-gothic"></div>
+                <div class="studs">
+                    <div class="stud"></div>
+                    <div class="stud"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mushroom-decoration mushroom3 floating" style="animation-delay: 2s;">
+            <div class="mushroom-gothic">
+                <div class="mushroom-cap-gothic" style="background:#1a1a1a; border-color:#b19cd9;">
+                    <div class="mushroom-spots-gothic">
+                        <div class="spot-gothic" style="background:#b19cd9; box-shadow:0 0 5px #b19cd9;"></div>
+                    </div>
+                    <div class="mushroom-accessories">
+                        <div class="spike spike-left"></div>
+                        <div class="spike spike-right"></div>
+                    </div>
+                    <div class="mushroom-face-gothic">
+                        <div class="mushroom-eyes-gothic">
+                            <div class="eye-gothic" style="background:#b19cd9; box-shadow:0 0 8px #b19cd9;"><div class="pupil"></div></div>
+                            <div class="eye-gothic" style="background:#b19cd9; box-shadow:0 0 8px #b19cd9;"><div class="pupil"></div></div>
+                        </div>
+                        <div class="mushroom-mouth-gothic" style="border-color:#b19cd9;"></div>
+                    </div>
+                </div>
+                <div class="mushroom-stem-gothic" style="background:#333; border-color:#666;"></div>
+                <div class="studs">
+                    <div class="stud"></div>
+                    <div class="stud"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mushroom-decoration mushroom4 floating" style="animation-delay: 3s;">
+            <div class="mushroom-gothic">
+                <div class="mushroom-cap-gothic" style="background:#2d1b33;">
+                    <div class="mushroom-spots-gothic">
+                        <div class="spot-gothic"></div>
+                        <div class="spot-gothic"></div>
+                    </div>
+                    <div class="mushroom-accessories">
+                        <div class="spike spike-left"></div>
+                        <div class="spike spike-right"></div>
+                    </div>
+                    <div class="mushroom-face-gothic">
+                        <div class="mushroom-eyes-gothic">
+                            <div class="eye-gothic"><div class="pupil"></div></div>
+                            <div class="eye-gothic"><div class="pupil"></div></div>
+                        </div>
+                        <div class="mushroom-mouth-gothic"></div>
+                    </div>
+                </div>
+                <div class="mushroom-stem-gothic"></div>
+                <div class="studs">
+                    <div class="stud"></div>
+                    <div class="stud"></div>
+                </div>
+            </div>
+        </div>
+        
+        <h1>Honguitos Góticos Punk</h1>
+        <p class="subtitle">¡Haz clic en reproducir para la experiencia musical underground!</p>
+        
+        <div class="player-container">
+            <div class="album-art">
+                <div class="mushroom-gothic">
+                    <div class="mushroom-cap-gothic">
+                        <div class="mushroom-spots-gothic">
+                            <div class="spot-gothic"></div>
+                            <div class="spot-gothic"></div>
+                            <div class="spot-gothic"></div>
+                        </div>
+                        <div class="mushroom-accessories">
+                            <div class="spike spike-left"></div>
+                            <div class="spike spike-right"></div>
+                        </div>
+                        <div class="mushroom-face-gothic">
+                            <div class="mushroom-eyes-gothic">
+                                <div class="eye-gothic"><div class="pupil"></div></div>
+                                <div class="eye-gothic"><div class="pupil"></div></div>
+                            </div>
+                            <div class="mushroom-mouth-gothic"></div>
+                        </div>
+                    </div>
+                    <div class="mushroom-stem-gothic"></div>
+                    <div class="studs">
+                        <div class="stud"></div>
+                        <div class="stud"></div>
+                        <div class="stud"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="song-info">
+                <h2 class="song-title">Canción Oscura</h2>
+                <p class="song-artist">Para Honguito Rebelde</p>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            
+            <div class="time-display">
+                <span>0:00</span>
+                <span>3:37</span>
+            </div>
+            
+            <div class="controls">
+                <button class="control-btn" id="prevBtn" disabled>⏮</button>
+                <button class="play-btn" id="playBtn">▶</button>
+                <button class="control-btn" id="nextBtn" disabled>⏭</button>
+            </div>
+            
+            <div class="volume-container">
+                <span style="color:#ff0064;">🔊</span>
+                <div class="volume-slider">
+                    <div class="volume-level"></div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="https://www.youtube.com/watch?v=-qvYXZOUImo&list=RD-qvYXZOUImo&start_radio=1" target="_blank" class="youtube-link">
+            Ver en YouTube
+        </a>
+        
+        <div class="message">
+            <p>¡Feliz cumpleaños Honguito! Que esta canción oscura y rebelde acompañe tu día especial. 🖤🍄🎸</p>
+        </div>
+    </div>
+
+    <script>
+        // Elementos del reproductor
+        const playBtn = document.getElementById('playBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        // URL de YouTube
+        const youtubeUrl = "https://www.youtube.com/watch?v=-qvYXZOUImo&list=RD-qvYXZOUImo&start_radio=1";
+        
+        // Función para abrir YouTube al hacer clic en reproducir
+        function openYouTube() {
+            window.open(youtubeUrl, '_blank');
+        }
+        
+        // Event listener para el botón de reproducción
+        playBtn.addEventListener('click', openYouTube);
+        
+        // Desactivar funcionalidad de otros botones
+        prevBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+        });
+        
+        nextBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>

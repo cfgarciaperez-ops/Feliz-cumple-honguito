@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000428, #004e92);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+        
+        .title {
+            font-size: 3rem;
+            color: #4fc3f7;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #bbdefb;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .photo-item {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid #4fc3f7;
+            box-shadow: 0 0 20px rgba(79, 195, 247, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .photo-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(79, 195, 247, 0.5);
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #1a237e, #283593);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #4fc3f7;
+        }
+        
+        .photo-icon {
+            font-size: 3rem;
+            color: #4fc3f7;
+        }
+        
+        .message-input {
+            width: 100%;
+            height: 80px;
+            background: rgba(30, 30, 60, 0.8);
+            border: 1px solid #4fc3f7;
+            border-radius: 8px;
+            padding: 10px;
+            color: white;
+            font-size: 1rem;
+            resize: none;
+        }
+        
+        .message-input::placeholder {
+            color: #90caf9;
+        }
+        
+        .message-input:focus {
+            outline: none;
+            border-color: #29b6f6;
+            box-shadow: 0 0 10px rgba(41, 182, 246, 0.5);
+        }
+        
+        .congratulations {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px solid #4fc3f7;
+            box-shadow: 0 0 25px rgba(79, 195, 247, 0.4);
+        }
+        
+        .congratulations-text {
+            font-size: 2.5rem;
+            color: #4fc3f7;
+            text-shadow: 0 0 15px rgba(79, 195, 247, 0.7);
+            margin-bottom: 10px;
+        }
+        
+        .love-text {
+            font-size: 1.5rem;
+            color: #bbdefb;
+            font-style: italic;
+        }
+        
+        .hearts {
+            font-size: 2rem;
+            color: #f48fb1;
+            margin: 10px 0;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        
+        @media (max-width: 768px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .congratulations-text {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Eres lo mas lindo sapa </h1>
+            <p class="subtitle">amo cada que me envias tus fotos</p>
+        </div>
+        
+        <div class="photo-grid">
+            <!-- Foto 1 -->
+            <div class="photo-item">
+                <div class= img src ="FChonguito.jpg.jpeg" alt = "Tu foto">
+                    <img src ="FChonguito.jpg.jpeg" alt = "Tu foto">
+                </div>
+                <textarea 
+                    class="message-input" 
+                    placeholder="Me gustan todas tus fotos entonces aqui escogi unas porque me gusta mucho resaltarte..."
+                    maxlength="150"
+                ></textarea>
+            </div>
+            
+            <!-- Foto 2 -->
+            <div class="photo-item">
+                <div class= img src ="fchonguito1.jpg.jpeg" alt = "Tu foto">
+                    <img src ="fchonguito1.jpg.jpeg" alt = "Tu foto">
+                </div>
+                <textarea 
+                    class="message-input" 
+                    placeholder="hace mucho no me mandas fotos nuevas asi que fue dificil escoger "
+                    maxlength="150"
+                ></textarea>
+            </div>
+            
+            <!-- Foto 3 -->
+            <div class="photo-item">
+                <div class= img src ="fchonguito2.jpg.jpeg" alt = "Tu foto">
+                    <img src ="fchonguito2.jpg.jpeg" alt = "Tu foto">
+                </div>
+                <textarea 
+                    class="message-input" 
+                    placeholder="Me hace feliz poder darte un detalle único como este"
+                    maxlength="150"
+                ></textarea>
+            </div>
+            
+            <!-- Foto 4 -->
+            <div class="photo-item">
+                <div class= img src ="fchonguito.3.jpg.jpeg" alt = "Tu foto">
+                    <img src ="fchonguito.3.jpg.jpeg" alt = "Tu foto">
+                </div>
+                <textarea 
+                    class="message-input" 
+                    placeholder="Mencantas y me encantas mucho jajaja te amo 💗💗💗"
+                    maxlength="150"
+                ></textarea>
+            </div>
+        </div>
+        
+        <div class="congratulations">
+            <div class="hearts">💗 💗 💗</div>
+            <h2 class="congratulations-text">Felicidades en tu día mi vida</h2>
+            <p class="love-text">eres un regalo del universo.</p>
+            <div class="hearts">💗 💗 💗</div>
+            <p class="love-text">Te amo más de lo que las palabras pueden expresar</p>
+        </div>
+    </div>
+
+    <script>
+        // Efectos interactivos simples
+        const messageInputs = document.querySelectorAll('.message-input');
+        
+        messageInputs.forEach(input => {
+            // Guardar mensajes en localStorage
+            input.addEventListener('input', function() {
+                const index = Array.from(messageInputs).indexOf(this);
+                localStorage.setItem(`photoMessage_${index}`, this.value);
+            });
+            
+            // Cargar mensajes guardados
+            const savedMessage = localStorage.getItem(`photoMessage_${Array.from(messageInputs).indexOf(input)}`);
+            if (savedMessage) {
+                input.value = savedMessage;
+            }
+        });
+        
+        // Efecto de escritura automática en el título
+        const title = document.querySelector('.title');
+        const originalText = title.textContent;
+        title.textContent = '';
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < originalText.length) {
+                title.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        // Iniciar efecto de escritura después de cargar la página
+        window.addEventListener('load', typeWriter);
+    </script>
+</body>
+</html>
